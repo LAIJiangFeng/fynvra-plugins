@@ -38,6 +38,74 @@ export function redactSecrets(text, secrets) {
 const RATE_LIMIT_CODES = new Set([99991400, 11232, 230020]);
 /** token 无效或过期 */
 const TOKEN_CODES = new Set([99991661, 99991663, 99991664, 99991665, 99991668, 99991671, 10014, 10003]);
+/** 飞书官方 text 消息单条请求体上限为 150 KB（错误码 230025） */
+export const FEISHU_TEXT_BODY_BYTES_MAX = 150 * 1024;
+/** 预留 receive_id 与外层 JSON 字段的字节开销（receive_id 最长 256 字符） */
+const BODY_OVERHEAD_BYTES = 512;
+function textMessageContent(text) {
+    // 文本消息会解析 <at> 标签：换成全角，回复里不能 @ 人或 @所有人
+    const safe = text.replace(/<(\s*\/?\s*at\b)/gi, '＜$1');
+    return JSON.stringify({ text: safe });
+}
+function fitsTextBody(text) {
+    const body = JSON.stringify({ msg_type: 'text', content: textMessageContent(text) });
+    return Buffer.byteLength(body, 'utf8') <= FEISHU_TEXT_BODY_BYTES_MAX - BODY_OVERHEAD_BYTES;
+}
+/** 超过飞书单条消息上限时，按换行切成多条；单行仍超限时按字符边界切分 */
+export function splitTextMessage(text) {
+    if (fitsTextBody(text))
+        return [text];
+    const chunks = [];
+    let current = '';
+    let hasCurrent = false;
+    const flush = () => {
+        if (!hasCurrent)
+            return;
+        chunks.push(current);
+        current = '';
+        hasCurrent = false;
+    };
+    for (const line of text.split('\n')) {
+        if (hasCurrent) {
+            const joined = `${current}\n${line}`;
+            if (fitsTextBody(joined)) {
+                current = joined;
+                continue;
+            }
+            flush();
+        }
+        if (fitsTextBody(line)) {
+            current = line;
+            hasCurrent = true;
+            continue;
+        }
+        // 单行本身超过上限：按码点切片，避免截断 UTF-16 代理对
+        const chars = Array.from(line);
+        let start = 0;
+        while (start < chars.length) {
+            let lo = 1;
+            let hi = chars.length - start;
+            while (lo < hi) {
+                const mid = Math.ceil((lo + hi) / 2);
+                if (fitsTextBody(chars.slice(start, start + mid).join('')))
+                    lo = mid;
+                else
+                    hi = mid - 1;
+            }
+            const piece = chars.slice(start, start + lo).join('');
+            start += lo;
+            if (start < chars.length) {
+                chunks.push(piece);
+            }
+            else {
+                current = piece;
+                hasCurrent = true;
+            }
+        }
+    }
+    flush();
+    return chunks;
+}
 /** 限频重试的次数与等待上限 */
 const MAX_RETRIES = 3;
 const MAX_RETRY_WAIT_MS = 10_000;
@@ -247,16 +315,28 @@ export function createFeishuApi(options) {
         async reply(creds, messageId, text) {
             if (!isFeishuId(messageId))
                 throw new FeishuApiError('api', 'reply: bad message id');
-            // 文本消息会解析 <at> 标签：换成全角，回复里不能 @ 人或 @所有人
-            const safe = text.replace(/<(\s*\/?\s*at\b)/gi, '＜$1');
             const body = await call(creds, 'messages/reply', {
                 method: 'POST',
                 url: `open-apis/im/v1/messages/${messageId}/reply`,
-                data: { msg_type: 'text', content: JSON.stringify({ text: safe }) },
+                data: { msg_type: 'text', content: textMessageContent(text) },
             });
             const id = asRecord(body.data)?.message_id;
             if (!isFeishuId(id))
                 throw new FeishuApiError('api', 'reply: unexpected response');
+            return { messageId: id };
+        },
+        async send(creds, chatId, text) {
+            if (!isFeishuId(chatId))
+                throw new FeishuApiError('api', 'send: bad chat id');
+            const body = await call(creds, 'messages/send', {
+                method: 'POST',
+                url: 'open-apis/im/v1/messages',
+                params: { receive_id_type: 'chat_id' },
+                data: { receive_id: chatId, msg_type: 'text', content: textMessageContent(text) },
+            });
+            const id = asRecord(body.data)?.message_id;
+            if (!isFeishuId(id))
+                throw new FeishuApiError('api', 'send: unexpected response');
             return { messageId: id };
         },
         async download(creds, { messageId, fileKey, type, maxBytes }) {
@@ -345,23 +425,6 @@ export function createFeishuApi(options) {
                     const r = asRecord(data);
                     if (isFeishuId(r?.chat_id) && isFeishuId(r.message_id))
                         events.onRecalled(r.chat_id, r.message_id);
-                }),
-                'im.chat.member.bot.added_v1': guarded('bot.added', (data) => {
-                    const r = asRecord(data);
-                    if (isFeishuId(r?.chat_id)) {
-                        events.onBotAdded(r.chat_id, typeof r.name === 'string' ? r.name.slice(0, 256) : '');
-                    }
-                }),
-                'im.chat.member.bot.deleted_v1': guarded('bot.deleted', (data) => {
-                    const r = asRecord(data);
-                    if (isFeishuId(r?.chat_id))
-                        events.onBotRemoved(r.chat_id);
-                }),
-                'im.chat.access_event.bot_p2p_chat_entered_v1': guarded('p2p.entered', (data) => {
-                    const r = asRecord(data);
-                    const openId = asRecord(r?.operator_id)?.open_id;
-                    if (isFeishuId(r?.chat_id) && isFeishuId(openId))
-                        events.onP2pEntered(r.chat_id, openId);
                 }),
             });
             const ws = new sdk.WSClient({

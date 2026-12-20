@@ -1,4 +1,4 @@
-// 消息附件（结构同 Telegram 插件）：从飞书消息里挑出的图片与文件，下载到 `<dataDir>/attachments/` 交给核心 channel.prompt；
+// 消息附件：从飞书消息里挑出的图片与文件，下载到 `<dataDir>/attachments/` 交给核心 bots.inbound；
 // 格式判断与输入框上限由核心负责，这里只做下载大小上限（图片 20 MiB、文件 32 MiB）、每条 10 图 10 文件的数量上限和落盘清理。
 import { randomUUID } from 'node:crypto';
 import { lstat, mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
@@ -14,7 +14,7 @@ export const MAX_FILES = 10;
 export const STALE_ATTACHMENT_MS = 24 * 60 * 60_000;
 const NAME_MAX = 200;
 const REASON_TEXT = {
-    unsupported: '不支持的格式',
+    unsupported: '不支持的类型',
     empty: '没有文字内容',
     unreadable: '读取失败',
     size: '超出输入框的大小或数量上限',
@@ -43,11 +43,11 @@ export function mergeAttachments(target, extra) {
         addRef(target, ref);
     target.rejected.push(...extra.rejected);
 }
-/** 「以下附件未处理：a.mp4（不支持的格式）、…」；没有被拒的返回空串 */
+/** 「（附件 a.mp4：不支持的类型，未读取）」；没有被拒的返回空串 */
 export function rejectionSummary(rejected) {
-    if (rejected.length === 0)
-        return '';
-    return `以下附件未处理：${rejected.map((r) => `${r.name}（${REASON_TEXT[r.reason] ?? r.reason}）`).join('、')}`;
+    return rejected
+        .map((r) => `（附件 ${r.name}：${REASON_TEXT[r.reason] ?? r.reason}，未读取）`)
+        .join('\n');
 }
 /** 落盘用的扩展名：只取 [A-Za-z0-9]，没有时用 bin */
 export function safeExtension(name) {
