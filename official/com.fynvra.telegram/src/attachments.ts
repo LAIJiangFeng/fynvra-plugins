@@ -1,4 +1,4 @@
-// 群消息附件：从 Telegram 消息里挑出要处理的图片与文档，下载到 `<dataDir>/attachments/` 交给核心 channel.prompt；
+// 消息附件：从 Telegram 消息里挑出要处理的图片与文档，下载到 `<dataDir>/attachments/` 交给宿主 bots.inbound；
 // 格式判断与输入框上限由核心负责，这里只做 Bot API 的 20 MB 下载上限、每条 10 图 10 文件的数量上限和落盘清理。
 import { randomUUID } from 'node:crypto';
 import { lstat, mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
@@ -41,12 +41,12 @@ export interface ItemAttachments {
 
 const NAME_MAX = 200;
 const REASON_TEXT: Record<AttachmentRejectReason, string> = {
-  unsupported: '不支持的格式',
+  unsupported: '不支持的类型',
   empty: '没有文字内容',
   unreadable: '读取失败',
-  size: '超出输入框的大小或数量上限',
-  'too-large': '机器人只能下载 20 MB 以内的文件',
-  limit: '每条最多 10 张图、10 个文件',
+  size: '超过大小或数量上限',
+  'too-large': '超过 20 MB 上限',
+  limit: '超过每条数量上限',
   'download-failed': '下载失败',
 };
 
@@ -147,10 +147,11 @@ export function mergeAttachments(target: ItemAttachments, extra: ItemAttachments
   target.rejected.push(...extra.rejected);
 }
 
-/** 「以下附件未处理：a.mp4（不支持的格式）、…」；没有被拒的返回空串 */
+/** 「（附件 a.mp4：不支持的类型，未读取）」；没有被拒的返回空串 */
 export function rejectionSummary(rejected: readonly AttachmentRejection[]): string {
   if (rejected.length === 0) return '';
-  return `以下附件未处理：${rejected.map((r) => `${r.name}（${REASON_TEXT[r.reason] ?? r.reason}）`).join('、')}`;
+  const items = rejected.map((r) => `${r.name}：${REASON_TEXT[r.reason] ?? r.reason}`).join('；');
+  return `（附件 ${items}，未读取）`;
 }
 
 /** 落盘用的扩展名：只取 [A-Za-z0-9]，没有时用 bin */

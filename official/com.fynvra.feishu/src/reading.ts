@@ -14,14 +14,14 @@ export const ROOT_TEXT_MAX = 500;
 /** 合并转发：最多显示的条数与字数 */
 export const RECORD_ITEMS_MAX = 30;
 export const RECORD_TEXT_MAX = 4_000;
-/** 核心 channel.prompt 的 text 上限（UTF-8 字节） */
+/** 核心 bots.inbound 的 text 上限（UTF-8 字节） */
 export const PROMPT_BYTES_MAX = 64 * 1024;
 /** 投递前读消息的超时 */
 export const READ_TIMEOUT_MS = 5_000;
 /** 从条目创建算起，最多等这么久就投递（Q3） */
 export const MAX_GATHER_MS = 30_000;
 
-/** 被识别为反馈但只有附件、没有文字时的正文 */
+/** 只有附件、没有文字时的正文 */
 export const ATTACHMENT_ONLY_TEXT = '（只发了附件，没有文字）';
 /** 只 @ 了机器人、前后都没有内容时的正文 */
 export const EMPTY_MENTION_TEXT = '（只 @ 了机器人，没有写内容）';
@@ -149,7 +149,7 @@ export function renderBody(
     let joined = preTexts.join('\n');
     // 保留最近的，丢掉最早的
     if (joined.length > max) joined = `${max < PRE_TEXT_MAX ? CUT_MARK : '…'}${joined.slice(-max)}`;
-    preBlock = `（以下是该用户在 @ 前 1 分钟内发的 ${preTexts.length} 条消息，可能是这条反馈的上下文）\n${joined}`;
+    preBlock = `（以下是该用户在 @ 前 1 分钟内发的 ${preTexts.length} 条消息，可能是这条消息的上下文）\n${joined}`;
   }
   const preFiles = pre.filter((p) => p.hasFiles).length;
   const filesNote = preFiles > 0 ? `（该用户在 @ 前 1 分钟内发的 ${preFiles} 条图片/文件消息已并入本条）` : '';

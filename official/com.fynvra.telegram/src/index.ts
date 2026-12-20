@@ -6,15 +6,12 @@ import {
   createTelegramApi,
   type TelegramApi,
 } from './telegramApi.js';
-import { isThinkingLevel } from './model.js';
-import type { ChannelModel, FynvraPluginApi, Unsubscribe } from './types/appPluginApi.js';
-import { buildSettingsUi, handleUiAction, type ModelChoices } from './ui.js';
-import { asRecord, errorMessage } from './util.js';
+import type { FynvraPluginApi, Unsubscribe } from './types/appPluginApi.js';
+import { buildSettingsUi, handleUiAction } from './ui.js';
+import { errorMessage } from './util.js';
 
 /** 状态变化后合并多久再重新 render */
 export const RENDER_THROTTLE_MS = 500;
-/** 工作区列表不会推事件：隔这么久看一次，有变化才重新 render（候选群的下拉框要用） */
-const WORKSPACE_REFRESH_MS = 60_000;
 
 export interface RunningPlugin {
   service: TelegramService;
@@ -33,49 +30,10 @@ export async function startPlugin(
   const throttleMs = options.renderThrottleMs ?? RENDER_THROTTLE_MS;
   let renderTimer: ReturnType<typeof setTimeout> | undefined;
   let stopped = false;
-  let lastWorkspaces = '';
-  /** 最近一次读到的模型列表：改模型 / 档位时按它校验档位 */
-  let lastModels: ChannelModel[] | null = null;
-
-  /** 读可选的模型；旧版 Fynvra 没有 channel.models（或拒绝调用）时不支持 */
-  const loadModels = async (): Promise<ModelChoices> => {
-    if (typeof api.channel.models !== 'function') return { supported: false };
-    try {
-      const raw = asRecord(await api.channel.models())?.models;
-      const models = (Array.isArray(raw) ? raw : []).flatMap((item) => {
-        const m = asRecord(item);
-        const str = (v: unknown) => typeof v === 'string' && v.length > 0;
-        return m && str(m.providerId) && str(m.modelId)
-          ? [
-              {
-                providerId: m.providerId as string,
-                modelId: m.modelId as string,
-                providerName: str(m.providerName) ? (m.providerName as string) : (m.providerId as string),
-                label: str(m.label) ? (m.label as string) : (m.modelId as string),
-                // 旧版 Fynvra 不带 thinkingLevels：当作空，不显示档位、也不传 thinking
-                thinkingLevels: Array.isArray(m.thinkingLevels)
-                  ? m.thinkingLevels.filter(isThinkingLevel)
-                  : [],
-                ...(isThinkingLevel(m.defaultThinking) ? { defaultThinking: m.defaultThinking } : {}),
-              } satisfies ChannelModel,
-            ]
-          : [];
-      });
-      return { supported: true, models };
-    } catch (error) {
-      const message = errorMessage(error);
-      if (/method not allowed|permission required/.test(message)) return { supported: false };
-      api.log('warn', `读取模型列表失败：${message}`);
-      return { supported: true, models: null };
-    }
-  };
 
   const render = async () => {
     try {
-      const [workspaces, models] = await Promise.all([api.workspaces.list(), loadModels()]);
-      lastWorkspaces = JSON.stringify(workspaces);
-      lastModels = models.supported ? models.models : null;
-      await api.ui.render(buildSettingsUi(service.getState(), workspaces, models));
+      await api.ui.render(buildSettingsUi(service.getState()));
     } catch (error) {
       api.log('warn', `设置页渲染失败：${errorMessage(error)}`);
     }
@@ -91,21 +49,12 @@ export async function startPlugin(
   const offs: Unsubscribe[] = [
     service.onChange(scheduleRender),
     api.handle('ui.action', async (args) => {
-      const result = await handleUiAction(service, args, lastModels);
-      // 失败时也重画：例如数字框的非法值要恢复成已保存的值
+      const result = await handleUiAction(service, args);
+      // 失败时也重画：同步设置页状态
       scheduleRender();
       return result;
     }),
   ];
-  const workspaceTimer = setInterval(() => {
-    void api.workspaces
-      .list()
-      .then((list) => {
-        if (JSON.stringify(list) !== lastWorkspaces) scheduleRender();
-      })
-      .catch(() => undefined);
-  }, WORKSPACE_REFRESH_MS);
-  workspaceTimer.unref?.();
 
   // 先读数据、迁移旧数据，然后才开始轮询（都在 service.start 里按顺序做）
   await service.start();
@@ -117,7 +66,6 @@ export async function startPlugin(
     async stop() {
       stopped = true;
       clearTimeout(renderTimer);
-      clearInterval(workspaceTimer);
       for (const off of offs) off();
       await service.stop();
     },
