@@ -29,6 +29,11 @@
     "sha256": "e585a65da275963392271ec913ff78b9f9e81b99ebd53943e97c79aa8dac9612",
     "size": 4357521
   },
+  "com.fynvra.feishu@0.2.0": {
+    "commit": "4edf1015f7c2335559278c3db3743cb02b854dca",
+    "sha256": "303b6f00f8820d40d2973a33bd316524d0bed857e79da64edc803990a437d1ff",
+    "size": 4289554
+  },
   "com.fynvra.telegram@0.1.10": {
     "commit": "2001c24d8d58b3bf29ffbb53c23f0d29c2f24222",
     "sha256": "64bf5f5ee08b2a186521b457bbcfa1ee5a588c7acebc7dc74e88892bbf31fcb3",
@@ -73,5 +78,10 @@
     "commit": "50f3ab5efde90c859597df38e332c677c4949bb3",
     "sha256": "d08dad321be4ef79efd60581068625c59c9a1e06391d9c9eb66e0bbd4e0b24ca",
     "size": 140663
+  },
+  "com.fynvra.telegram@0.2.0": {
+    "commit": "1bb6a00f65a89e47342a2c90c7195b377bb6e4e4",
+    "sha256": "c213e1ab0a840c6535e3d4f17dcd04af20fda9dbf7d06c8ba7fcda315e641ef0",
+    "size": 77035
   }
 }

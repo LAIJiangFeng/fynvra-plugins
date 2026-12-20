@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "sequence": 1795575181,
-  "generatedAt": "2026-11-25T02:53:01.828Z",
+  "sequence": 1797783210,
+  "generatedAt": "2026-12-20T16:13:30.223Z",
   "plugins": [
     {
       "id": "com.fynvra.feishu",
-      "name": "飞书群反馈值班",
-      "description": "在飞书群里 @机器人 或私聊机器人反馈问题：自动分诊、追问，定位到原因的 bug 由值班会话修复并开 PR，新功能需你在设置页采纳。回复先经过 Fynvra 的出站过滤。",
+      "name": "飞书连接器",
+      "description": "把飞书群聊和私聊接到 Fynvra 的内置小助理：群里 @机器人 或回复机器人、私聊直接发消息，小助理在你选定的工作区里处理并回复。群和私聊要先在 Fynvra 里允许。回复先经过 Fynvra 的出站过滤。",
       "author": "Fynvra",
       "homepage": "https://github.com/LAIJiangFeng/fynvra-plugins/tree/main/official/com.fynvra.feishu",
       "repository": "https://github.com/LAIJiangFeng/fynvra-plugins",
@@ -15,12 +15,36 @@
       "tags": [
         "feishu",
         "lark",
-        "feedback",
+        "bot",
         "official"
       ],
       "tier": "official",
       "kind": "fynvra",
       "versions": [
+        {
+          "version": "0.2.0",
+          "engines": {
+            "fynvra": ">=0.2.0"
+          },
+          "commit": "4edf1015f7c2335559278c3db3743cb02b854dca",
+          "permissions": [
+            "network",
+            "ui",
+            "bot"
+          ],
+          "changelog": "改为连接器：消息交给 Fynvra 内置小助理处理并回复；去掉分诊、值班、卡片、维护者、限流和模型设置，群的允许改到 Fynvra 里管理。需要 Fynvra 0.2.0 及以上",
+          "publishedAt": "2026-12-20T16:13:30.223Z",
+          "package": {
+            "path": "packages/com.fynvra.feishu/0.2.0.zip",
+            "sha256": "303b6f00f8820d40d2973a33bd316524d0bed857e79da64edc803990a437d1ff",
+            "size": 4289554
+          },
+          "readme": {
+            "path": "readme/com.fynvra.feishu/0.2.0.md",
+            "sha256": "0fe479d8069d0776d716065e90998b854d4070d47fdee4e53c81d3bbd8ecca6f",
+            "size": 11883
+          }
+        },
         {
           "version": "0.1.5",
           "engines": {
@@ -181,8 +205,8 @@
     },
     {
       "id": "com.fynvra.telegram",
-      "name": "Telegram 群反馈值班",
-      "description": "在 Telegram 群里 @机器人 反馈问题：自动分诊、追问，定位到原因的 bug 由值班会话修复并开 PR，新功能需你在设置页采纳。群回复先经过 Fynvra 的出站过滤。",
+      "name": "Telegram 连接器",
+      "description": "把 Telegram 群聊和私聊接到 Fynvra 的内置小助理：群里 @机器人 或回复机器人、私聊直接发消息，小助理在你选定的工作区里处理并回复。群和私聊要先在 Fynvra 里允许。回复先经过 Fynvra 的出站过滤。",
       "author": "Fynvra",
       "homepage": "https://github.com/LAIJiangFeng/fynvra-plugins/tree/main/official/com.fynvra.telegram",
       "repository": "https://github.com/LAIJiangFeng/fynvra-plugins",
@@ -190,12 +214,36 @@
       "category": "integration",
       "tags": [
         "telegram",
-        "feedback",
+        "bot",
         "official"
       ],
       "tier": "official",
       "kind": "fynvra",
       "versions": [
+        {
+          "version": "0.2.0",
+          "engines": {
+            "fynvra": ">=0.2.0"
+          },
+          "commit": "1bb6a00f65a89e47342a2c90c7195b377bb6e4e4",
+          "permissions": [
+            "network",
+            "ui",
+            "bot"
+          ],
+          "changelog": "改为连接器：消息交给 Fynvra 内置小助理处理并回复，私聊也能用；去掉分诊、值班、卡片、维护者、限流和模型设置，群的允许改到 Fynvra 里管理。需要 Fynvra 0.2.0 及以上",
+          "publishedAt": "2026-12-20T16:13:30.223Z",
+          "package": {
+            "path": "packages/com.fynvra.telegram/0.2.0.zip",
+            "sha256": "c213e1ab0a840c6535e3d4f17dcd04af20fda9dbf7d06c8ba7fcda315e641ef0",
+            "size": 77035
+          },
+          "readme": {
+            "path": "readme/com.fynvra.telegram/0.2.0.md",
+            "sha256": "38604a4cfea0e42cdd99a053accfda0a76b24404377afd8dde46549d76164ddd",
+            "size": 10592
+          }
+        },
         {
           "version": "0.1.11",
           "engines": {
