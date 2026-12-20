@@ -12,28 +12,21 @@ CI 把插件打包并生成签名索引，写入 `dist` 分支。Fynvra 只信�
 
 | 插件 | ID | 类型 | 分级 |
 | --- | --- | --- | --- |
-| [Telegram 群反馈值班](official/com.fynvra.telegram/README.md) | `com.fynvra.telegram` | Fynvra 插件 | 官方 |
+| [飞书连接器](official/com.fynvra.feishu/README.md) | `com.fynvra.feishu` | Fynvra 插件 | 官方 |
+| [Telegram 连接器](official/com.fynvra.telegram/README.md) | `com.fynvra.telegram` | Fynvra 插件 | 官方 |
 
-### Telegram 群反馈值班
+### 飞书连接器 / Telegram 连接器
 
-**做什么**：群成员在 Telegram 群里 @机器人 反馈问题，插件自动分诊、必要时追问；定位到原因的 bug 由值班会话修复并开 PR，新功能需要你在设置页采纳后才会动手。支持图片和文档附件。
+**做什么**：把群聊和私聊接到 Fynvra 的内置小助理，支持图片和文档附件。
 
-**怎么用**：
+**怎么用**：见各自的 README（[飞书连接器](official/com.fynvra.feishu/README.md)、[Telegram 连接器](official/com.fynvra.telegram/README.md)）。
 
-1. 在 Telegram 里找 [@BotFather](https://t.me/BotFather) 创建机器人，拿到 token。
-2. 在 Fynvra 的插件设置页填入 token。
-3. 把机器人拉进群，并关闭隐私模式（对 @BotFather 发 `/setprivacy` → 选择机器人 → `Disable`），或者把机器人设为群管理员。
-4. 在设置页允许这个群。
-5. 在群里 @机器人 描述问题即可。
-
-**安全**：值班会话受限运行，只开 PR、不合并；发到群里的回复会先经过出站过滤，去掉密钥和本机路径。
-
-详细说明见 [official/com.fynvra.telegram/README.md](official/com.fynvra.telegram/README.md)。
+**安全**：群消息由小助理的群会话处理，有安全护栏，回复先经过出站过滤。
 
 ## 安装插件
 
 - **从市场安装**（市场开放后）：Fynvra → 设置 → 插件 → 市场，找到插件，查看说明和权限后安装。
-- **开发时**：在 Fynvra 的「设置 → 插件 → 添加本地 Fynvra 插件（开发）」里选择 `official/com.fynvra.telegram` 目录。
+- **开发时**：在 Fynvra 的「设置 → 插件 → 添加本地 Fynvra 插件（开发）」里选择 `official/com.fynvra.feishu` 或 `official/com.fynvra.telegram` 目录。
 
 ## 目录结构
 
