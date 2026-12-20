@@ -17,7 +17,7 @@ export const KINDS = ['pi', 'fynvra'];
 // 权限词表按插件类别区分
 export const PERMISSIONS_BY_KIND = {
   pi: ['network', 'filesystem', 'shell', 'env', 'model-keys'],
-  fynvra: ['notifications', 'network', 'workspaces', 'channel', 'ui'],
+  fynvra: ['notifications', 'network', 'workspaces', 'channel', 'ui', 'bot'],
 };
 export const PERMISSIONS = PERMISSIONS_BY_KIND.pi;
 // com.fynvra.* 是官方保留的命名空间，只能用于 official 插件
