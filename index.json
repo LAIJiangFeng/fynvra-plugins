@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sequence": 1797878458,
-  "generatedAt": "2026-12-21T18:40:58.921Z",
+  "sequence": 1797882278,
+  "generatedAt": "2026-12-21T19:44:38.728Z",
   "plugins": [
     {
       "id": "com.fynvra.feishu",
@@ -21,6 +21,30 @@
       "tier": "official",
       "kind": "fynvra",
       "versions": [
+        {
+          "version": "0.2.2",
+          "engines": {
+            "fynvra": ">=0.2.0"
+          },
+          "commit": "17eba5f5bf533fc9780c8d97ce1c4a55905e9920",
+          "permissions": [
+            "network",
+            "ui",
+            "bot"
+          ],
+          "changelog": "使用说明精简：只保留用途、凭证获取、配置和用法。功能不变",
+          "publishedAt": "2026-12-21T19:44:38.728Z",
+          "package": {
+            "path": "packages/com.fynvra.feishu/0.2.2.zip",
+            "sha256": "04aacb046dc249b804102decf21852f7afb061300cb3b38216e41f45a15cdebc",
+            "size": 4286899
+          },
+          "readme": {
+            "path": "readme/com.fynvra.feishu/0.2.2.md",
+            "sha256": "7ca679d040d9ee0071ad2a7e78b8de257b574248e010088c7db925850d7401db",
+            "size": 3584
+          }
+        },
         {
           "version": "0.2.1",
           "engines": {
@@ -244,6 +268,30 @@
       "tier": "official",
       "kind": "fynvra",
       "versions": [
+        {
+          "version": "0.2.2",
+          "engines": {
+            "fynvra": ">=0.2.0"
+          },
+          "commit": "61c8e1f6de4ab3f9e7528ca0eb3aba86bce71d01",
+          "permissions": [
+            "network",
+            "ui",
+            "bot"
+          ],
+          "changelog": "使用说明精简：只保留用途、凭证获取、配置和用法。功能不变",
+          "publishedAt": "2026-12-21T19:44:38.728Z",
+          "package": {
+            "path": "packages/com.fynvra.telegram/0.2.2.zip",
+            "sha256": "159be0d38590fc003e29273dfb46f052afcf7bd4558bd1f346b073448a63b32b",
+            "size": 74067
+          },
+          "readme": {
+            "path": "readme/com.fynvra.telegram/0.2.2.md",
+            "sha256": "7bfb16fa2339c83cf044d9b4841ad7ea3f8291f41755167e9daaa9cbc1c03a73",
+            "size": 2224
+          }
+        },
         {
           "version": "0.2.1",
           "engines": {
