@@ -15,7 +15,7 @@ export const CONNECTION_TEXT = {
 const PRIVACY_WARNING = '隐私模式开着：机器人只收到 @ 它的消息。到 @BotFather 关闭后，把机器人移出群再拉回来';
 const NETWORK_HINT = '连不上 Telegram：检查 VPN 或「设置 → 通用 → 网络代理」';
 const SETUP_GUIDE = '接入步骤：在 Telegram 找 @BotFather 发送 /newbot 创建机器人，把拿到的 token 填到上方保存；群聊需在 @BotFather 发 /setprivacy 关闭隐私模式（修改后把机器人移出群再重新拉进来）或将机器人设为群管理员。';
-const ALLOW_HINT = '群和私聊要先在 Fynvra「设置 → Bot」里加入某个 Bot，才会处理。';
+const ALLOW_HINT = '群和私聊要先在 Fynvra「设置 → Bots」里加入某个 Bot，才会处理。';
 /** 生成整份设置页 */
 export function buildSettingsUi(state) {
     const connection = [
