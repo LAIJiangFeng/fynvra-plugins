@@ -75,6 +75,12 @@
       "commit": "4ca45826ef186cb1e15e8a5a3d1e53053a037dc5",
       "path": "official/com.fynvra.telegram",
       "changelog": "文案更新：去掉「内置小助理」的说法，群和私聊改为在 Fynvra「设置 → Bots」里加入某个 Bot。功能不变。需要 Fynvra 0.2.0 及以上"
+    },
+    {
+      "version": "0.2.2",
+      "commit": "61c8e1f6de4ab3f9e7528ca0eb3aba86bce71d01",
+      "path": "official/com.fynvra.telegram",
+      "changelog": "使用说明精简：只保留用途、凭证获取、配置和用法。功能不变"
     }
   ]
 }
