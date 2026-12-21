@@ -1,7 +1,7 @@
 {
   "id": "com.fynvra.feishu",
   "name": "飞书连接器",
-  "description": "把飞书群聊和私聊接到 Fynvra 的 Bot：群里 @机器人 或回复机器人、私聊直接发消息，由加入了这个群的 Bot 处理并回复。群和私聊要先在 Fynvra「设置 → Bot」里加入某个 Bot。回复先经过 Fynvra 的出站过滤。",
+  "description": "把飞书群聊和私聊接到 Fynvra 的 Bot：群里 @机器人 或回复机器人、私聊直接发消息，由加入了这个群的 Bot 处理并回复。群和私聊要先在 Fynvra「设置 → Bots」里加入某个 Bot。回复先经过 Fynvra 的出站过滤。",
   "author": "Fynvra",
   "homepage": "https://github.com/LAIJiangFeng/fynvra-plugins/tree/main/official/com.fynvra.feishu",
   "repository": "https://github.com/LAIJiangFeng/fynvra-plugins",
@@ -54,9 +54,9 @@
     },
     {
       "version": "0.2.1",
-      "commit": "9ae5f962915b0fc3d28e5e15ead6c611a3db374f",
+      "commit": "102e116cbba09a78f5180bef50f6bff3b06e67ac",
       "path": "official/com.fynvra.feishu",
-      "changelog": "文案更新：去掉「内置小助理」的说法，群和私聊改为在 Fynvra「设置 → Bot」里加入某个 Bot。功能不变。需要 Fynvra 0.2.0 及以上"
+      "changelog": "文案更新：去掉「内置小助理」的说法，群和私聊改为在 Fynvra「设置 → Bots」里加入某个 Bot。功能不变。需要 Fynvra 0.2.0 及以上"
     }
   ]
 }
