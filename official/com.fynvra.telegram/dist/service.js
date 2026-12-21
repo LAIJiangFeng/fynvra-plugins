@@ -38,7 +38,7 @@ const BUFFER_PER_SENDER = 10;
 const BUFFER_SENDERS_PER_GROUP = 200;
 /** 记住最近多少条已开始投递的消息 id（TG-E：再编辑时忽略） */
 const DELIVERED_MAX = 2_000;
-const NO_WORKSPACE_REPLY = '小助理还没设置工作区，暂时无法处理';
+const NO_WORKSPACE_REPLY = '这个 Bot 的工作文件夹不可用，暂时无法处理';
 const QUEUE_FULL_REPLY = '现在消息太多，请稍后再发';
 const MAX_LABEL_CHARS = 200;
 const MAX_ATTACHMENTS = 20;
