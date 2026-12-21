@@ -61,7 +61,7 @@ export function buildSettingsUi(state) {
             confirm: '清除后机器人断开连接，飞书里的消息不再处理。确定清除 App ID 和 App Secret？',
         });
     }
-    connection.push({ type: 'text', text: '需要的权限和事件见使用说明', tone: 'muted' }, { type: 'text', text: '群和私聊要先在 Fynvra 左侧栏 Bot → 小助理 →「群」里允许，才会处理', tone: 'muted' });
+    connection.push({ type: 'text', text: '需要的权限和事件见使用说明', tone: 'muted' }, { type: 'text', text: '群和私聊要先在 Fynvra「设置 → Bots」里加入某个 Bot，才会处理', tone: 'muted' });
     return {
         children: [{ type: 'section', title: '连接', children: connection }],
     };

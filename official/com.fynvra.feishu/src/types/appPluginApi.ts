@@ -53,14 +53,14 @@ export interface BotInboundMessage {
 
 /**
  * bots.inbound 的结果：accepted 为 true 时已排队，稍后经事件 bots.reply 回复；否则 reason 说明原因：
- * candidate（群还没被允许，已记为候选）、inactive（群已停用）、no-workspace（小助理没有工作区）、queue-full（排队已满 50 条）
+ * candidate（群还没被允许，已记为候选）、inactive（群已停用）、no-workspace（处理这条消息的 Bot 没有可用的工作区）、queue-full（排队已满 50 条）
  */
 export interface BotInboundResult {
   accepted: boolean;
   reason?: 'candidate' | 'inactive' | 'no-workspace' | 'queue-full';
 }
 
-/** 事件 `bots.reply`：小助理对本插件某个群的回复（已过出站过滤）；只推给该群所属的插件 */
+/** 事件 `bots.reply`：Bot 对本插件某个群或私聊的回复（开头带「【Bot 名】」，已过出站过滤）；只推给该群所属的插件 */
 export interface BotReplyEvent {
   chatId: string;
   replyToMessageId?: string;
@@ -94,7 +94,7 @@ export interface FynvraPluginApi {
     /** 已挂入的工作区（需要 workspaces 权限），不含路径 */
     list(): Promise<PluginWorkspace[]>;
   };
-  /** 连接器 API（全部需要 bot 权限）：插件只收发消息，群消息由内置小助理处理 */
+  /** 连接器 API（全部需要 bot 权限）：插件只收发消息，群消息由 Fynvra 按点名或默认 Bot 交给对应的 Bot 处理 */
   bots: {
     /** 交一条群 / 私聊消息；立即返回，处理完经事件 `bots.reply`（{@link BotReplyEvent}）回复 */
     inbound(input: BotInboundMessage): Promise<BotInboundResult>;

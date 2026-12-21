@@ -115,7 +115,7 @@ Fynvra 插件不需要是 pi 包（不检查 `pi.extensions`，`package.json` �
 | `notifications` | 发送系统通知 |
 | `network` | 访问网络，并可取得 Fynvra 的代理设置 |
 | `workspaces` | 列出工作区（只有 id、名称、是否 git，不含路径） |
-| `bot` | 把外部聊天消息交给 Fynvra 内置小助理处理，并接收它的回复（bots.inbound / bots.status / 事件 bots.reply） |
+| `bot` | 把外部聊天消息交给 Fynvra 的 Bot 处理，并接收它的回复（bots.inbound / bots.status / 事件 bots.reply） |
 | `ui` | 在设置页渲染声明式界面并接收用户操作 |
 
 用到依赖时，依赖的行为也算插件的行为。
@@ -195,7 +195,7 @@ Fork 本仓库，新增 `plugins/<id>.json`：
 **Fynvra 插件的额外要求**（它在后台常驻运行，审核更严）：
 
 - **写清网络访问**：README 里列出插件会访问的所有网络地址，以及为什么要访问。
-- **`bot` 权限从严**：只给把外部聊天接进小助理的连接器插件，审核时重点检查。
+- **`bot` 权限从严**：只给把外部聊天接进 Fynvra 的连接器插件，审核时重点检查。
 - **不得后台定时上报数据**。
 - **卸载时不留常驻进程**：插件停用或卸载后，不能留下任何还在运行的进程。
 
