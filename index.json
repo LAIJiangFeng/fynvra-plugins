@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "sequence": 1797783210,
-  "generatedAt": "2026-12-20T16:13:30.223Z",
+  "sequence": 1797878458,
+  "generatedAt": "2026-12-21T18:40:58.921Z",
   "plugins": [
     {
       "id": "com.fynvra.feishu",
       "name": "飞书连接器",
-      "description": "把飞书群聊和私聊接到 Fynvra 的内置小助理：群里 @机器人 或回复机器人、私聊直接发消息，小助理在你选定的工作区里处理并回复。群和私聊要先在 Fynvra 里允许。回复先经过 Fynvra 的出站过滤。",
+      "description": "把飞书群聊和私聊接到 Fynvra 的 Bot：群里 @机器人 或回复机器人、私聊直接发消息，由加入了这个群的 Bot 处理并回复。群和私聊要先在 Fynvra「设置 → Bots」里加入某个 Bot。回复先经过 Fynvra 的出站过滤。",
       "author": "Fynvra",
       "homepage": "https://github.com/LAIJiangFeng/fynvra-plugins/tree/main/official/com.fynvra.feishu",
       "repository": "https://github.com/LAIJiangFeng/fynvra-plugins",
@@ -21,6 +21,30 @@
       "tier": "official",
       "kind": "fynvra",
       "versions": [
+        {
+          "version": "0.2.1",
+          "engines": {
+            "fynvra": ">=0.2.0"
+          },
+          "commit": "102e116cbba09a78f5180bef50f6bff3b06e67ac",
+          "permissions": [
+            "network",
+            "ui",
+            "bot"
+          ],
+          "changelog": "文案更新：去掉「内置小助理」的说法，群和私聊改为在 Fynvra「设置 → Bots」里加入某个 Bot。功能不变。需要 Fynvra 0.2.0 及以上",
+          "publishedAt": "2026-12-21T18:40:58.921Z",
+          "package": {
+            "path": "packages/com.fynvra.feishu/0.2.1.zip",
+            "sha256": "539685b8e88a65db4eb0090cb11d32d540d9de0d74acc525aaae2f9b8d9ec80e",
+            "size": 4289819
+          },
+          "readme": {
+            "path": "readme/com.fynvra.feishu/0.2.1.md",
+            "sha256": "1f9a9fc0b8ccd5ca9b6b572340a59dfeee613eea8dc67d4f1cd2f9aeb87f87d8",
+            "size": 12533
+          }
+        },
         {
           "version": "0.2.0",
           "engines": {
@@ -206,7 +230,7 @@
     {
       "id": "com.fynvra.telegram",
       "name": "Telegram 连接器",
-      "description": "把 Telegram 群聊和私聊接到 Fynvra 的内置小助理：群里 @机器人 或回复机器人、私聊直接发消息，小助理在你选定的工作区里处理并回复。群和私聊要先在 Fynvra 里允许。回复先经过 Fynvra 的出站过滤。",
+      "description": "把 Telegram 群聊和私聊接到 Fynvra 的 Bot：群里 @机器人 或回复机器人、私聊直接发消息，由加入了这个群的 Bot 处理并回复。群和私聊要先在 Fynvra「设置 → Bots」里加入某个 Bot。回复先经过 Fynvra 的出站过滤。",
       "author": "Fynvra",
       "homepage": "https://github.com/LAIJiangFeng/fynvra-plugins/tree/main/official/com.fynvra.telegram",
       "repository": "https://github.com/LAIJiangFeng/fynvra-plugins",
@@ -220,6 +244,30 @@
       "tier": "official",
       "kind": "fynvra",
       "versions": [
+        {
+          "version": "0.2.1",
+          "engines": {
+            "fynvra": ">=0.2.0"
+          },
+          "commit": "4ca45826ef186cb1e15e8a5a3d1e53053a037dc5",
+          "permissions": [
+            "network",
+            "ui",
+            "bot"
+          ],
+          "changelog": "文案更新：去掉「内置小助理」的说法，群和私聊改为在 Fynvra「设置 → Bots」里加入某个 Bot。功能不变。需要 Fynvra 0.2.0 及以上",
+          "publishedAt": "2026-12-21T18:40:58.921Z",
+          "package": {
+            "path": "packages/com.fynvra.telegram/0.2.1.zip",
+            "sha256": "481626f956e9a1cef8dd1138b76c380259ae98e7d14c8d950568be076a1517ab",
+            "size": 77243
+          },
+          "readme": {
+            "path": "readme/com.fynvra.telegram/0.2.1.md",
+            "sha256": "34db75d8e515b14bc070bbad0eae486ae107361af22a9dd4551c454f03d9118c",
+            "size": 11291
+          }
+        },
         {
           "version": "0.2.0",
           "engines": {
