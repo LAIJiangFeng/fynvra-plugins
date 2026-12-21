@@ -17,11 +17,11 @@ CI 把插件打包并生成签名索引，写入 `dist` 分支。Fynvra 只信�
 
 ### 飞书连接器 / Telegram 连接器
 
-**做什么**：把群聊和私聊接到 Fynvra 的内置小助理，支持图片和文档附件。
+**做什么**：把群聊和私聊接到 Fynvra 的 Bot，支持图片和文档附件。
 
 **怎么用**：见各自的 README（[飞书连接器](official/com.fynvra.feishu/README.md)、[Telegram 连接器](official/com.fynvra.telegram/README.md)）。
 
-**安全**：群消息由小助理的群会话处理，有安全护栏，回复先经过出站过滤。
+**安全**：群消息由 Bot 的群会话处理，有安全护栏，回复先经过出站过滤。
 
 ## 安装插件
 
