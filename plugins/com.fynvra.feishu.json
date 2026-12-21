@@ -57,6 +57,12 @@
       "commit": "102e116cbba09a78f5180bef50f6bff3b06e67ac",
       "path": "official/com.fynvra.feishu",
       "changelog": "文案更新：去掉「内置小助理」的说法，群和私聊改为在 Fynvra「设置 → Bots」里加入某个 Bot。功能不变。需要 Fynvra 0.2.0 及以上"
+    },
+    {
+      "version": "0.2.2",
+      "commit": "17eba5f5bf533fc9780c8d97ce1c4a55905e9920",
+      "path": "official/com.fynvra.feishu",
+      "changelog": "使用说明精简：只保留用途、凭证获取、配置和用法。功能不变"
     }
   ]
 }
