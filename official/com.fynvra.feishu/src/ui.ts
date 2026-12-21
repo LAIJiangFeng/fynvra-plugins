@@ -79,7 +79,7 @@ export function buildSettingsUi(state: FeishuStateView): PluginUi {
   }
   connection.push(
     { type: 'text', text: '需要的权限和事件见使用说明', tone: 'muted' },
-    { type: 'text', text: '群和私聊要先在 Fynvra「设置 → Bot」里加入某个 Bot，才会处理', tone: 'muted' }
+    { type: 'text', text: '群和私聊要先在 Fynvra「设置 → Bots」里加入某个 Bot，才会处理', tone: 'muted' }
   );
 
   return {
